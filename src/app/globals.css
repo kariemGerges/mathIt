@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #2563eb;
+  --primary-light: #3b82f6;
+  --accent: #f59e0b;
+  --success: #22c55e;
+  --surface: #f0f9ff;
+  --text: #1e293b;
+  --text-muted: #64748b;
+}
+
+body {
+  @apply bg-surface text-foreground antialiased;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Kid-safe: large tap targets */
+button:not(.inline),
+a[role="button"] {
+  @apply min-h-[44px] min-w-[44px];
+}
+
+/* High contrast focus for accessibility */
+*:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary;
+}
