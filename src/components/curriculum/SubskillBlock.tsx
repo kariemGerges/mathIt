@@ -15,11 +15,11 @@ export interface SubskillBlockProps {
  */
 export function SubskillBlock({ subskill }: SubskillBlockProps) {
   return (
-    <div className="ml-4 pl-4 border-l-2 border-slate-200">
-      <h4 className="font-semibold text-slate-800 text-sm md:text-base mb-2">
+    <div className="ml-4 border-l-2 border-emerald-200 pl-4 dark:border-emerald-800/60">
+      <h4 className="mb-2 font-semibold text-zinc-900 text-sm dark:text-white md:text-base">
         {subskill.name}
         {subskill.standardCode && (
-          <span className="text-slate-500 text-xs font-mono ml-2">{subskill.standardCode}</span>
+          <span className="ml-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">{subskill.standardCode}</span>
         )}
       </h4>
       <ul className="space-y-1.5">

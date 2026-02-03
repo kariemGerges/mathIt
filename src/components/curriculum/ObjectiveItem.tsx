@@ -14,11 +14,11 @@ export interface ObjectiveItemProps {
  */
 export function ObjectiveItem({ obj }: ObjectiveItemProps) {
   return (
-    <li className="flex gap-2 text-slate-700 text-sm md:text-base">
-      <span className="text-slate-400 shrink-0">•</span>
+    <li className="flex gap-2 text-sm text-zinc-700 dark:text-zinc-300 md:text-base">
+      <span className="shrink-0 text-emerald-500">•</span>
       <span>{obj.text}</span>
       {obj.standardCode && (
-        <span className="text-slate-500 text-xs shrink-0 font-mono" title="Indiana standard">
+        <span className="shrink-0 font-mono text-xs text-zinc-500 dark:text-zinc-400" title="Indiana standard">
           {obj.standardCode}
         </span>
       )}

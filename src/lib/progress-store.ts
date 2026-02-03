@@ -54,9 +54,11 @@ export function getProgress(): ProgressState {
   return getStorage();
 }
 
+type GradeProgressKey = "grade1" | "gradeK" | "grade2" | "grade3" | "grade4" | "grade5";
+
 /** Update progress for a skill after a game/session. */
 export function updateSkillProgress(
-  gradeKey: keyof ProgressState,
+  gradeKey: GradeProgressKey,
   skill: Grade1SkillKey | string,
   payload: {
     completed?: boolean;
@@ -66,21 +68,21 @@ export function updateSkillProgress(
   }
 ): void {
   const state = getStorage();
-  const grade = gradeKey as keyof ProgressState;
-  if (!state[grade]) state[grade] = {};
-  const current = state[grade]![skill] ?? {
+  if (!state[gradeKey]) state[gradeKey] = {};
+  const gradeObj = state[gradeKey] as GradeProgress;
+  const current = gradeObj[skill] ?? {
     completed: false,
     accuracy: 0,
     timeSpent: 0,
     gamesPlayed: 0,
   };
-  state[grade]![skill] = {
+  gradeObj[skill] = {
     completed: payload.completed ?? current.completed,
     accuracy: payload.accuracy ?? current.accuracy,
     timeSpent: (current.timeSpent || 0) + (payload.timeSpent || 0),
     gamesPlayed: (current.gamesPlayed || 0) + (payload.gamesPlayed ?? 1),
   };
-  state.lastGrade = gradeKey as string;
+  state.lastGrade = gradeKey;
   state.totalTimeSpent = (state.totalTimeSpent || 0) + (payload.timeSpent || 0);
   setStorage(state);
 }

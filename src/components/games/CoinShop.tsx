@@ -12,9 +12,9 @@ interface CoinShopProps {
 }
 
 const COINS = [
-  { id: "penny", value: 1, label: "1¢", color: "bg-amber-600" },
-  { id: "nickel", value: 5, label: "5¢", color: "bg-slate-400" },
-  { id: "dime", value: 10, label: "10¢", color: "bg-slate-400" },
+  { id: "penny", value: 1, label: "1¢", color: "bg-amber-500" },
+  { id: "nickel", value: 5, label: "5¢", color: "bg-zinc-400" },
+  { id: "dime", value: 10, label: "10¢", color: "bg-emerald-400" },
 ] as const;
 
 function randomTarget(): number {
@@ -63,19 +63,18 @@ export function CoinShop({ gameId, gameName }: CoinShopProps) {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="font-display font-bold text-2xl md:text-3xl text-slate-800 mb-2">{gameName}</h1>
-      <p className="text-slate-600 mb-6">Pick coins to match the value. Pennies = 1¢, Nickels = 5¢, Dimes = 10¢.</p>
+      <h1 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2 md:text-3xl">{gameName}</h1>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">Pick coins to match the value. Pennies = 1¢, Nickels = 5¢, Dimes = 10¢.</p>
 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="bg-white rounded-2xl border-2 border-primary/20 p-6 md:p-8 shadow-lg"
+        className="rounded-2xl border border-emerald-200/80 bg-white p-6 shadow-sm dark:border-emerald-800/50 dark:bg-white/5 md:p-8"
       >
-        <p className="text-lg font-semibold text-slate-800 mb-2">Match this amount:</p>
-        <p className="text-4xl font-bold text-primary mb-8">{target}¢</p>
+        <p className="text-lg font-semibold text-zinc-900 dark:text-white mb-2">Match this amount:</p>
+        <p className="text-4xl font-bold text-emerald-600 dark:text-emerald-400 mb-8">{target}¢</p>
 
-        {/* Selected coins (visual U.S. style circles) */}
-        <div className="flex flex-wrap gap-2 mb-6 min-h-[60px] p-4 bg-slate-50 rounded-xl">
+        <div className="flex flex-wrap gap-2 mb-6 min-h-[60px] p-4 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30">
           {selected.map((value, i) => {
             const coin = COINS.find((c) => c.value === value) ?? COINS[0];
             return (
@@ -85,7 +84,7 @@ export function CoinShop({ gameId, gameName }: CoinShopProps) {
                 layout
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
-                className={`w-14 h-14 rounded-full ${coin.color} border-2 border-slate-700/30 flex items-center justify-center text-white font-bold text-sm shadow-md hover:opacity-80`}
+                className={`w-14 h-14 rounded-full ${coin.color} border-2 border-zinc-700/30 flex items-center justify-center text-white font-bold text-sm shadow-md hover:opacity-80`}
                 onClick={() => removeCoin(i)}
                 aria-label={`Remove ${coin.label} coin`}
               >
@@ -94,17 +93,16 @@ export function CoinShop({ gameId, gameName }: CoinShopProps) {
             );
           })}
         </div>
-        <p className="text-slate-600 mb-6">Your total: <strong>{total}¢</strong></p>
+        <p className="text-zinc-600 dark:text-zinc-400 mb-6">Your total: <strong>{total}¢</strong></p>
 
-        {/* Coin choices */}
-        <p className="text-sm font-semibold text-slate-700 mb-2">Click to add coins:</p>
+        <p className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">Click to add coins:</p>
         <div className="flex flex-wrap gap-4 mb-8">
           {COINS.map((coin) => (
             <button
               key={coin.id}
               type="button"
               onClick={() => addCoin(coin.value)}
-              className={`w-16 h-16 rounded-full ${coin.color} border-2 border-slate-700/30 flex flex-col items-center justify-center text-white font-bold shadow-md hover:scale-105 transition-transform`}
+              className={`w-16 h-16 rounded-full ${coin.color} border-2 border-zinc-700/30 flex flex-col items-center justify-center text-white font-bold shadow-md hover:scale-105 transition-transform`}
               aria-label={`Add ${coin.label}`}
             >
               <span className="text-lg">{coin.label}</span>
@@ -113,12 +111,29 @@ export function CoinShop({ gameId, gameName }: CoinShopProps) {
         </div>
 
         <div className="flex gap-2 flex-wrap">
-          <Button onClick={check} disabled={completed}>Check</Button>
-          <Button variant="outline" onClick={() => { setSelected([]); setMessage(null); }}>
+          <button
+            type="button"
+            onClick={check}
+            disabled={completed}
+            className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white shadow-md transition hover:bg-emerald-600 disabled:opacity-50"
+          >
+            Check
+          </button>
+          <button
+            type="button"
+            onClick={() => { setSelected([]); setMessage(null); }}
+            className="inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-emerald-500 bg-transparent px-6 py-3 font-semibold text-emerald-600 transition hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/50"
+          >
             Clear coins
-          </Button>
+          </button>
           {completed && (
-            <Button variant="secondary" onClick={reset}>Play again</Button>
+            <button
+              type="button"
+              onClick={reset}
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-teal-500 px-6 py-3 font-semibold text-white shadow-md transition hover:bg-teal-600"
+            >
+              Play again
+            </button>
           )}
         </div>
       </motion.div>
@@ -129,14 +144,14 @@ export function CoinShop({ gameId, gameName }: CoinShopProps) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className={`mt-6 text-lg font-semibold ${completed ? "text-success" : "text-slate-700"}`}
+            className={`mt-6 text-lg font-semibold ${completed ? "text-emerald-600 dark:text-emerald-400" : "text-zinc-700 dark:text-zinc-300"}`}
           >
             {message}
           </motion.p>
         )}
       </AnimatePresence>
 
-      <Link href="/grade/1" className="mt-8 inline-block text-primary font-semibold hover:underline">
+      <Link href="/grade/1" className="mt-8 inline-flex items-center gap-2 font-semibold text-emerald-600 hover:underline dark:text-emerald-400">
         ← Back to Grade 1
       </Link>
     </div>

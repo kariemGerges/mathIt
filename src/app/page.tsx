@@ -99,48 +99,24 @@ export default function HomePage() {
                 body: "Games and practice match Indiana math standards for kindergarten through 5th grade so learning stays on track.",
                 image: IMAGES.standards,
                 imageAlt: "Books and learning materials aligned to standards",
-                icon: (
-                  <path
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                ),
+                iconPath:
+                  "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
               },
               {
                 title: "No account needed",
                 body: "Pick a grade and play. Progress is saved on this device so you can pick up anytime.",
                 image: IMAGES.noAccount,
                 imageAlt: "Child learning and studying",
-                icon: (
-                  <path
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                  />
-                ),
+                iconPath:
+                  "M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z",
               },
               {
                 title: "Safe & simple",
                 body: "Built for parents and caregivers. Check the Progress page anytime to see how your child is doing.",
                 image: IMAGES.safeSimple,
                 imageAlt: "Children learning together in a safe environment",
-                icon: (
-                  <path
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-7 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-7 0h6"
-                  />
-                ),
+                iconPath:
+                  "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-7 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-7 0h6",
               },
             ].map((item, i) => (
               <motion.div
@@ -161,8 +137,8 @@ export default function HomePage() {
                 </div>
                 <div className="p-6">
                   <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400">
-                    <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden>
-                      {item.icon}
+                    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d={item.iconPath} />
                     </svg>
                   </span>
                   <h3 className="mb-2 text-lg font-semibold text-zinc-900 dark:text-white">

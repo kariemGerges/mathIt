@@ -1495,6 +1495,7 @@ export function buildQuizQuestions(
   maxQuestions?: number
 ): CurriculumQuestion[] {
   const grade = curriculum.grade;
+  if (grade !== "K" && grade !== "4") return [];
   const items = getObjectivesInScope(curriculum, scope);
   const questions: CurriculumQuestion[] = [];
   const seen = new Set<string>();

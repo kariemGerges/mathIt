@@ -15,7 +15,7 @@ export function Header() {
 
   return (
     <header
-      className="sticky top-0 z-50 w-full border-b border-white/20 bg-green-500 dark:bg-zinc-950/65 supports-[backdrop-filter]:bg-white/50 dark:supports-[backdrop-filter]:bg-zinc-950/50 backdrop-blur-2xl backdrop-saturate-150"
+      className="sticky top-0 z-50 w-full border-b border-white/20 bg-white/65 dark:bg-zinc-950/65 supports-[backdrop-filter]:bg-white/50 dark:supports-[backdrop-filter]:bg-zinc-950/50 backdrop-blur-2xl backdrop-saturate-150"
       style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif" }}
     >
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 sm:px-6">

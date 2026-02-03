@@ -30,19 +30,17 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
+  const baseClass = `
+    font-display font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2
+    disabled:opacity-50 disabled:pointer-events-none
+    ${variants[variant]} ${sizes[size]} ${className}
+  `.trim();
+
   return (
-    <motion.button
-      type={type}
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      className={`
-        font-display font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
-        disabled:opacity-50 disabled:pointer-events-none
-        ${variants[variant]} ${sizes[size]} ${className}
-      `}
-      {...props}
-    >
-      {children}
-    </motion.button>
+    <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="inline-block">
+      <button type={type} className={baseClass} {...props}>
+        {children}
+      </button>
+    </motion.div>
   );
 }

@@ -18,7 +18,7 @@ interface MathRaceProps {
   gameName: string;
 }
 
-const RACE_LANES = 5; // correct answers to finish
+const RACE_LANES = 5;
 
 function randomInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -87,22 +87,21 @@ export function MathRace({ gameId, gameName }: MathRaceProps) {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="font-display font-bold text-2xl md:text-3xl text-slate-800 mb-2">{gameName}</h1>
-      <p className="text-slate-600 mb-6">Answer the problems to move forward. Get {RACE_LANES} right to finish!</p>
+      <h1 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2 md:text-3xl">{gameName}</h1>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">Answer the problems to move forward. Get {RACE_LANES} right to finish!</p>
 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="bg-white rounded-2xl border-2 border-primary/20 p-6 md:p-8 shadow-lg"
+        className="rounded-2xl border border-emerald-200/80 bg-white p-6 shadow-sm dark:border-emerald-800/50 dark:bg-white/5 md:p-8"
       >
-        {/* Race track: character moves forward on correct answers */}
         <div className="mb-8">
-          <div className="relative flex justify-between items-center h-20 bg-slate-100 rounded-xl px-4">
+          <div className="relative flex justify-between items-center h-20 rounded-xl bg-emerald-50/80 px-4 dark:bg-emerald-950/40">
             {Array.from({ length: RACE_LANES + 1 }).map((_, i) => (
-              <div key={i} className="w-8 h-8 rounded-full bg-slate-300/50 flex-shrink-0" aria-hidden />
+              <div key={i} className="w-8 h-8 rounded-full bg-emerald-200/60 flex-shrink-0 dark:bg-emerald-800/60" aria-hidden />
             ))}
             <motion.div
-              className="absolute left-4 w-12 h-12 rounded-full bg-primary flex items-center justify-center text-2xl shadow-lg"
+              className="absolute left-4 w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center text-2xl shadow-lg"
               animate={{ x: position * 64 }}
               transition={{ type: "spring", stiffness: 200, damping: 25 }}
               aria-hidden
@@ -110,7 +109,7 @@ export function MathRace({ gameId, gameName }: MathRaceProps) {
               🐢
             </motion.div>
           </div>
-          <p className="text-center text-slate-600 mt-2">Progress: {position} / {RACE_LANES}</p>
+          <p className="text-center text-zinc-600 dark:text-zinc-400 mt-2">Progress: {position} / {RACE_LANES}</p>
         </div>
 
         {finished ? (
@@ -119,8 +118,9 @@ export function MathRace({ gameId, gameName }: MathRaceProps) {
             animate={{ opacity: 1, scale: 1 }}
             className="text-center py-6"
           >
-            <p className="text-2xl font-bold text-success mb-4">You did it! Great race!</p>
-            <Button
+            <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mb-4">You did it! Great race!</p>
+            <button
+              type="button"
               onClick={() => {
                 const init = getInitialDifficulty();
                 setDiff(init);
@@ -133,13 +133,14 @@ export function MathRace({ gameId, gameName }: MathRaceProps) {
                 setInput("");
                 setStartTime(Date.now());
               }}
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white shadow-md transition hover:bg-emerald-600"
             >
               Race again
-            </Button>
+            </button>
           </motion.div>
         ) : (
           <>
-            <p className="text-xl font-semibold text-slate-800 mb-4">
+            <p className="text-xl font-semibold text-zinc-900 dark:text-white mb-4">
               {problem.a} {problem.op === "add" ? "+" : "−"} {problem.b} = ?
             </p>
             <form onSubmit={submit} className="flex flex-wrap items-center gap-4">
@@ -150,11 +151,16 @@ export function MathRace({ gameId, gameName }: MathRaceProps) {
                 inputMode="numeric"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                className="w-24 h-14 text-2xl text-center border-2 border-slate-300 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="w-24 h-14 text-2xl text-center border-2 border-zinc-300 rounded-xl focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-zinc-600 dark:bg-zinc-800 dark:focus:border-emerald-500"
                 placeholder="?"
                 autoFocus
               />
-              <Button type="submit">Check</Button>
+              <button
+                type="submit"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white shadow-md transition hover:bg-emerald-600"
+              >
+                Check
+              </button>
             </form>
           </>
         )}
@@ -166,14 +172,14 @@ export function MathRace({ gameId, gameName }: MathRaceProps) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-6 text-lg font-semibold text-slate-700"
+            className="mt-6 text-lg font-semibold text-zinc-700 dark:text-zinc-300"
           >
             {message}
           </motion.p>
         )}
       </AnimatePresence>
 
-      <Link href="/grade/1" className="mt-8 inline-block text-primary font-semibold hover:underline">
+      <Link href="/grade/1" className="mt-8 inline-flex items-center gap-2 font-semibold text-emerald-600 hover:underline dark:text-emerald-400">
         ← Back to Grade 1
       </Link>
     </div>

@@ -164,7 +164,7 @@ export const Footer: React.FC<PortfolioFooterProps> = ({ ownerName }) => {
     ];
 
     const navLinks = [
-        { label: 'Home', id: 'home', href: '/home' },
+        { label: 'Home', id: 'home', href: '/' },
         { label: 'Grade', id: 'grade', href: '/grades' },
         { label: 'Progress', id: 'progress', href: '/parent-dashboard' },
         { label: 'Portfolio', id: 'portfolio', href: 'https://kariemgerges.vercel.app' },

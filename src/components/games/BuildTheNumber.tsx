@@ -11,7 +11,6 @@ interface BuildTheNumberProps {
   gameName: string;
 }
 
-/** Pick random target 11–99 for place value practice. */
 function randomTarget(): number {
   return Math.floor(Math.random() * 89) + 11;
 }
@@ -47,28 +46,28 @@ export function BuildTheNumber({ gameId, gameName }: BuildTheNumberProps) {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="font-display font-bold text-2xl md:text-3xl text-slate-800 mb-6">{gameName}</h1>
-      <p className="text-slate-600 mb-8">Drag tens and ones blocks to build the number.</p>
+      <h1 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6 md:text-3xl">{gameName}</h1>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-8">Drag tens and ones blocks to build the number.</p>
 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="bg-white rounded-2xl border-2 border-primary/20 p-6 md:p-8 shadow-lg"
+        className="rounded-2xl border border-emerald-200/80 bg-white p-6 shadow-sm dark:border-emerald-800/50 dark:bg-white/5 md:p-8"
       >
-        <p className="text-lg font-semibold text-slate-800 mb-2">Build this number:</p>
-        <p className="text-4xl font-bold text-primary mb-8">{target}</p>
+        <p className="text-lg font-semibold text-zinc-900 dark:text-white mb-2">Build this number:</p>
+        <p className="text-4xl font-bold text-emerald-600 dark:text-emerald-400 mb-8">{target}</p>
 
-        {/* Place value building area: show tens and ones user has selected */}
-        <div className="flex flex-wrap gap-3 mb-6 min-h-[80px] p-4 bg-slate-50 rounded-xl" data-dropzone>
+        <div className="flex flex-wrap gap-3 mb-6 min-h-[80px] p-4 bg-emerald-50/50 rounded-xl dark:bg-emerald-950/30" data-dropzone>
           {Array.from({ length: tens }).map((_, i) => (
             <motion.div
               key={`t-${i}`}
               layout
-              className="w-14 h-14 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-lg"
+              className="w-14 h-14 rounded-lg flex items-center justify-center bg-emerald-500 text-white font-bold text-lg shadow-md"
               draggable
               onDragStart={(e) => {
-                e.dataTransfer.setData("type", "ten");
-                e.dataTransfer.setData("index", String(i));
+                const ev = e as unknown as React.DragEvent;
+                ev.dataTransfer.setData("type", "ten");
+                ev.dataTransfer.setData("index", String(i));
               }}
             >
               10
@@ -78,27 +77,27 @@ export function BuildTheNumber({ gameId, gameName }: BuildTheNumberProps) {
             <motion.div
               key={`o-${i}`}
               layout
-              className="w-12 h-12 bg-accent rounded-lg flex items-center justify-center text-white font-bold"
+              className="w-12 h-12 rounded-lg flex items-center justify-center bg-teal-500 text-white font-bold shadow-md"
               draggable
               onDragStart={(e) => {
-                e.dataTransfer.setData("type", "one");
-                e.dataTransfer.setData("index", String(i));
+                const ev = e as unknown as React.DragEvent;
+                ev.dataTransfer.setData("type", "one");
+                ev.dataTransfer.setData("index", String(i));
               }}
             >
               1
             </motion.div>
           ))}
         </div>
-        <p className="text-slate-600 mb-6">Total: <strong>{total}</strong></p>
+        <p className="text-zinc-600 dark:text-zinc-400 mb-6">Total: <strong>{total}</strong></p>
 
-        {/* Pool: click to add tens or ones (up to 9 each) */}
-        <p className="text-sm font-semibold text-slate-700 mb-2">Click to add blocks:</p>
+        <p className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">Click to add blocks:</p>
         <div className="flex gap-4 mb-8">
           <button
             type="button"
             onClick={() => setTens((t) => Math.min(9, t + 1))}
             disabled={tens >= 9}
-            className="w-20 h-20 bg-primary/80 hover:bg-primary disabled:opacity-50 rounded-xl flex flex-col items-center justify-center text-white font-bold text-lg transition-colors shadow-md"
+            className="w-20 h-20 rounded-xl flex flex-col items-center justify-center bg-emerald-500 text-white font-bold text-lg transition shadow-md hover:bg-emerald-600 disabled:opacity-50 disabled:pointer-events-none"
             aria-label="Add ten block"
           >
             <span>10</span>
@@ -108,7 +107,7 @@ export function BuildTheNumber({ gameId, gameName }: BuildTheNumberProps) {
             type="button"
             onClick={() => setOnes((o) => Math.min(9, o + 1))}
             disabled={ones >= 9}
-            className="w-20 h-20 bg-accent/80 hover:bg-accent disabled:opacity-50 rounded-xl flex flex-col items-center justify-center text-white font-bold transition-colors shadow-md"
+            className="w-20 h-20 rounded-xl flex flex-col items-center justify-center bg-teal-500 text-white font-bold transition shadow-md hover:bg-teal-600 disabled:opacity-50 disabled:pointer-events-none"
             aria-label="Add one block"
           >
             <span>1</span>
@@ -116,12 +115,29 @@ export function BuildTheNumber({ gameId, gameName }: BuildTheNumberProps) {
           </button>
         </div>
         <div className="flex gap-2 flex-wrap">
-          <Button onClick={check} disabled={completed}>Check</Button>
-          <Button variant="outline" onClick={() => { setTens(0); setOnes(0); setMessage(null); }}>
+          <button
+            type="button"
+            onClick={check}
+            disabled={completed}
+            className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white shadow-md transition hover:bg-emerald-600 disabled:opacity-50"
+          >
+            Check
+          </button>
+          <button
+            type="button"
+            onClick={() => { setTens(0); setOnes(0); setMessage(null); }}
+            className="inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-emerald-500 bg-transparent px-6 py-3 font-semibold text-emerald-600 transition hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/50"
+          >
             Clear blocks
-          </Button>
+          </button>
           {completed && (
-            <Button variant="secondary" onClick={reset}>Play again</Button>
+            <button
+              type="button"
+              onClick={reset}
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-teal-500 px-6 py-3 font-semibold text-white shadow-md transition hover:bg-teal-600"
+            >
+              Play again
+            </button>
           )}
         </div>
       </motion.div>
@@ -132,14 +148,14 @@ export function BuildTheNumber({ gameId, gameName }: BuildTheNumberProps) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className={`mt-6 text-lg font-semibold ${completed ? "text-success" : "text-slate-700"}`}
+            className={`mt-6 text-lg font-semibold ${completed ? "text-emerald-600 dark:text-emerald-400" : "text-zinc-700 dark:text-zinc-300"}`}
           >
             {message}
           </motion.p>
         )}
       </AnimatePresence>
 
-      <Link href="/grade/1" className="mt-8 inline-block text-primary font-semibold hover:underline">
+      <Link href="/grade/1" className="mt-8 inline-flex items-center gap-2 font-semibold text-emerald-600 hover:underline dark:text-emerald-400">
         ← Back to Grade 1
       </Link>
     </div>

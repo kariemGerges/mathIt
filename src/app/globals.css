@@ -3,17 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --primary: #2563eb;
-  --primary-light: #3b82f6;
-  --accent: #f59e0b;
+  --primary: #10b981;
+  --primary-light: #34d399;
+  --accent: #059669;
   --success: #22c55e;
-  --surface: #f0f9ff;
-  --text: #1e293b;
-  --text-muted: #64748b;
+  --surface: #fafafa;
+  --text: #18181b;
+  --text-muted: #71717a;
 }
 
 body {
-  @apply bg-surface text-foreground antialiased;
+  @apply bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
   font-feature-settings: "rlig" 1, "calt" 1;
 }
 
@@ -25,5 +25,5 @@ a[role="button"] {
 
 /* High contrast focus for accessibility */
 *:focus-visible {
-  @apply outline-2 outline-offset-2 outline-primary;
+  @apply outline-2 outline-offset-2 outline-emerald-500;
 }

@@ -2,12 +2,16 @@
 
 import { useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { GAMES } from "@/lib/constants";
+import { IMAGES } from "@/lib/images";
 import { BuildTheNumber } from "@/components/games/BuildTheNumber";
 import { MathRace } from "@/components/games/MathRace";
 import { CoinShop } from "@/components/games/CoinShop";
 import { CurriculumQuizGame } from "@/components/games/CurriculumQuizGame";
-import { Button } from "@/components/ui/Button";
+
+const FONT_STACK =
+  "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif";
 
 const GAME_COMPONENTS: Record<string, React.ComponentType<{ gameId: string; gameName: string }>> = {
   "build-the-number": BuildTheNumber,
@@ -37,31 +41,87 @@ export default function GamePage() {
 
   if (!game || !GameComponent) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-12 text-center">
-        <p className="text-slate-600">Game not found.</p>
-        <Link href="/grades" className="mt-4 inline-block"><Button>Back to Grades</Button></Link>
+      <div className="flex min-h-[60vh] flex-col items-center justify-center px-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="w-full max-w-md rounded-2xl border border-emerald-200/80 bg-white p-10 text-center shadow-sm dark:border-emerald-800/50 dark:bg-white/5"
+        >
+          <h1 className="mb-2 text-xl font-bold text-zinc-900 dark:text-white">
+            Game not found
+          </h1>
+          <p className="mb-8 text-zinc-600 dark:text-zinc-400">
+            The game you’re looking for doesn’t exist or was moved.
+          </p>
+          <Link
+            href="/grades"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white transition hover:bg-emerald-600"
+          >
+            Back to Grades
+          </Link>
+        </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
-      <div className="flex items-center justify-between mb-6">
-        <Link href={`/grade/${backSlug}`} className="text-primary font-semibold hover:underline">
-          ← Back to {quizGrade ? `Grade ${quizGrade}` : "Grade 1"}
-        </Link>
-      </div>
-      {isQuiz && quizGrade ? (
-        <CurriculumQuizGame
-          gameId={gameId}
-          gameName={game.name}
-          grade={quizGrade}
-          scope={scope}
-          maxQuestions={maxQuestions}
+    <div className="min-h-screen">
+      {/* Hero — same pattern as grades / curriculum */}
+      <section className="relative overflow-hidden rounded-b-3xl border-b border-emerald-200/60 bg-emerald-50/80 px-4 pb-12 pt-8 dark:border-emerald-900/50 dark:bg-emerald-950/40 sm:px-6">
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20 dark:opacity-10"
+          style={{ backgroundImage: `url(${IMAGES.games})` }}
         />
-      ) : (
-        <GameComponent gameId={gameId} gameName={game.name} />
-      )}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-emerald-50/90 dark:to-emerald-950/80" />
+        <div className="relative z-10 mx-auto max-w-4xl">
+          <Link
+            href={`/grade/${backSlug}`}
+            className="mb-6 inline-flex items-center gap-2 font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+          >
+            ← Back to {quizGrade ? `Grade ${quizGrade}` : "Grade 1"}
+          </Link>
+          <motion.h1
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="mb-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-white md:text-3xl"
+            style={{ fontFamily: FONT_STACK }}
+          >
+            {game.name}
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.4 }}
+            className="text-zinc-600 dark:text-zinc-400"
+          >
+            {game.description ?? "Play and learn. Aligned with Indiana Math Standards."}
+          </motion.p>
+        </div>
+      </section>
+
+      {/* Game content */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3 }}
+        className="mx-auto max-w-4xl px-4 py-8 sm:px-6"
+      >
+        <div className="rounded-2xl border border-emerald-200/60 bg-white p-6 shadow-sm dark:border-emerald-800/50 dark:bg-white/5 md:p-8">
+          {isQuiz && quizGrade ? (
+            <CurriculumQuizGame
+              gameId={gameId}
+              gameName={game.name}
+              grade={quizGrade}
+              scope={scope}
+              maxQuestions={maxQuestions}
+              hideTitle
+            />
+          ) : (
+            <GameComponent gameId={gameId} gameName={game.name} />
+          )}
+        </div>
+      </motion.div>
     </div>
   );
 }

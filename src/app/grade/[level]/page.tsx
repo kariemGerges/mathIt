@@ -1,9 +1,9 @@
 "use client";
 
 import { useParams } from "next/navigation";
+import Link from "next/link";
 import { GRADES, GAMES } from "@/lib/constants";
 import { getCurriculum } from "@/lib/curriculum";
-import { CurriculumView } from "@/components/CurriculumView";
 import {
   GradeNotFound,
   GradeComingSoon,
@@ -46,7 +46,25 @@ export default function GradeOverviewPage() {
     const quizGameId = getQuizGameId(level);
     return (
       <>
-        <CurriculumView curriculum={curriculum} />
+        <section className="border-b border-emerald-200/60 bg-emerald-50/80 px-4 py-10 dark:border-emerald-900/50 dark:bg-emerald-950/40 sm:px-6">
+          <div className="mx-auto max-w-4xl">
+            <h1
+              className="mb-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-white md:text-3xl"
+              style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif" }}
+            >
+              {gradeInfo.label} — Indiana Mathematics
+            </h1>
+            <p className="mb-6 text-zinc-600 dark:text-zinc-400">
+              Question games and practice by domain. View the full curriculum index for all learning objectives.
+            </p>
+            <Link
+              href={`/grade/${level}/curriculum`}
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-emerald-500 bg-emerald-50 px-6 py-3 text-base font-semibold text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-500 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
+            >
+              Curriculum — view all domains & objectives
+            </Link>
+          </div>
+        </section>
         <CurriculumQuizSection curriculum={curriculum} quizGameId={quizGameId} />
       </>
     );

@@ -9,11 +9,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: { DEFAULT: "#2563eb", light: "#3b82f6", dark: "#1d4ed8" },
-        accent: { DEFAULT: "#f59e0b", light: "#fbbf24" },
+        primary: { DEFAULT: "#10b981", light: "#34d399", dark: "#059669" },
+        accent: { DEFAULT: "#059669", light: "#10b981" },
         success: "#22c55e",
-        surface: "#f0f9ff",
-        foreground: "#1e293b",
+        surface: "#fafafa",
+        foreground: "#18181b",
       },
       fontFamily: {
         display: ["var(--font-nunito)", "system-ui", "sans-serif"],

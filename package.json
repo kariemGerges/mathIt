@@ -1,12 +1,18 @@
 {
-  "name": "indiana-math-k5",
-  "version": "0.1.0",
+  "name": "math-it",
+  "version": "1.0.0",
   "private": true,
+  "description": "Math IT — K–5 math learning aligned with Indiana Math Standards. Free, no account required.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "lint:fix": "next lint --fix",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "dependencies": {
     "framer-motion": "^11.11.17",
