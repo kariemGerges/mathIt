@@ -1,8 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
+import { getCurrentKid, CURRENT_KID_CHANGED_EVENT } from "@/lib/progress-store";
 
 const nav = [
   { href: "/", label: "Home" },
@@ -12,6 +14,14 @@ const nav = [
 
 export function Header() {
   const pathname = usePathname();
+  const [currentKid, setCurrentKid] = useState<{ id: string; name: string } | null>(null);
+
+  useEffect(() => {
+    setCurrentKid(getCurrentKid());
+    const onKidChanged = () => setCurrentKid(getCurrentKid());
+    window.addEventListener(CURRENT_KID_CHANGED_EVENT, onKidChanged);
+    return () => window.removeEventListener(CURRENT_KID_CHANGED_EVENT, onKidChanged);
+  }, [pathname]);
 
   return (
     <header
@@ -19,32 +29,43 @@ export function Header() {
       style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif" }}
     >
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 sm:px-6">
-        <Link
-          href="/"
-          className="flex items-center gap-2.5 outline-none transition-opacity hover:opacity-90 focus-visible:opacity-90"
-          aria-label="Math IT — Home"
-        >
-          <span
-            className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/25"
-            aria-hidden
+        <div className="flex items-center gap-4">
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 outline-none transition-opacity hover:opacity-90 focus-visible:opacity-90"
+            aria-label="Math IT — Home"
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-4 w-4"
+            <span
+              className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/25"
+              aria-hidden
             >
-              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </span>
-          <span className="text-[1.0625rem] font-semibold tracking-tight text-zinc-900 dark:text-white">
-            Math IT
-          </span>
-        </Link>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+              >
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </span>
+            <span className="text-[1.0625rem] font-semibold tracking-tight text-zinc-900 dark:text-white">
+              Math IT
+            </span>
+          </Link>
+          {currentKid && (
+            <Link
+              href="/parent-dashboard"
+              className="hidden rounded-lg bg-emerald-100/80 px-2.5 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-200/80 dark:bg-emerald-900/50 dark:text-emerald-200 sm:block"
+              title="Change who is practicing"
+            >
+              Practicing as: {currentKid.name}
+            </Link>
+          )}
+        </div>
 
         <nav
           className="relative flex items-center gap-1 rounded-full bg-emerald-50/90 p-1.5 dark:bg-emerald-950/60"
